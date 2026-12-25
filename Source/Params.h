@@ -61,6 +61,8 @@ inline constexpr const char* bendRange = "bendRange";
 inline constexpr const char* preOn = "preOn";
 inline constexpr const char* preHp = "preHp";
 inline constexpr const char* preLp = "preLp";
+inline constexpr const char* preHpSlope = "preHpSlope";
+inline constexpr const char* preLpSlope = "preLpSlope";
 
 inline constexpr const char* formantShift = "formantShift";   // formant shift in semitones (-12..+12), pitch stays
 inline constexpr const char* oscType = "oscType";       // 0 = Sampler, 1 = Slicer
@@ -179,14 +181,14 @@ inline constexpr const char* fxDuckAmt = "fxDuckAmt";   // Ducking amount: used 
 namespace oto
 {
 // Every per-OSC parameter (used by copy / paste / reset)
-inline const std::array<const char*, 34> kOscParamIds = {
+inline const std::array<const char*, 36> kOscParamIds = {
     ids::oscOn, ids::volume, ids::pitch, ids::fine, ids::root, ids::normalize, ids::start, ids::velocity,
     ids::loopOn, ids::loopStart, ids::loopEnd, ids::loopXfade,
     ids::formantHold, ids::formantShift, ids::speedHold, ids::denoise, ids::flatten,
     ids::attack, ids::decay, ids::sustain, ids::release,
     ids::vibRate, ids::vibDepth, ids::vibDelay,
     ids::glide, ids::mono, ids::bendRange,
-    ids::preOn, ids::preHp, ids::preLp,
+    ids::preOn, ids::preHp, ids::preLp, ids::preHpSlope, ids::preLpSlope,
     ids::oscType, ids::sliceSens,
     ids::uniVoices, ids::uniDetune };
 
@@ -541,6 +543,11 @@ inline juce::AudioProcessorValueTreeState::ParameterLayout createLayout (const s
         auto parseHz = [] (const String& t) { auto s = t.trim().toLowerCase(); return s.contains ("k") ? s.getFloatValue() * 1000.f : s.getFloatValue(); };
         addFloat (ids::preHp, "Pre HP Cutoff", { 20.f, 20000.f, 1.f }, 20.f, fmtHz, parseHz, 600.f);
         addFloat (ids::preLp, "Pre LP Cutoff", { 20.f, 20000.f, 1.f }, 20000.f, fmtHz, parseHz, 3000.f);
+        // slopes are edited on the Pre-filter graph (no knobs)
+        auto fmtSlope = [] (float v, int) { return String (v, 0) + " dB/oct"; };
+        auto parseSlope = [] (const String& t) { return t.getFloatValue(); };
+        addFloat (ids::preHpSlope, "Pre HP Slope", { 6.f, 96.f, 6.f }, 96.f, fmtSlope, parseSlope);
+        addFloat (ids::preLpSlope, "Pre LP Slope", { 6.f, 96.f, 6.f }, 96.f, fmtSlope, parseSlope);
 
         // ---- unison ----
         layout.add (std::make_unique<AudioParameterInt> (PID { oscParamId (ids::uniVoices, osc), 1 }, oscName ("Unison Voice"), 1, kMaxUnison, 1));

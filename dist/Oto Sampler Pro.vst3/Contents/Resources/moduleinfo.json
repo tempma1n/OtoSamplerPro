@@ -1,0 +1,48 @@
+{
+  "Name": "Oto Sampler Pro",
+  "Version": "2.28.1",
+  "Factory Info": {
+    "Vendor": "Oto Audio",
+    "URL": "",
+    "E-Mail": "",
+    "Flags": {
+      "Unicode": true,
+      "Classes Discardable": false,
+      "Component Non Discardable": false,
+    },
+  },
+  "Classes": [
+    {
+      "CID": "ABCDEF019182FAEB4F746F614F737072",
+      "Category": "Audio Module Class",
+      "Name": "Oto Sampler Pro",
+      "Vendor": "Oto Audio",
+      "Version": "2.28.1",
+      "SDKVersion": "VST 3.8.0",
+      "Sub Categories": [
+        "Instrument",
+        "Sampler",
+      ],
+      "Class Flags": 2,
+      "Cardinality": 2147483647,
+      "Snapshots": [
+      ],
+    },
+    {
+      "CID": "ABCDEF011234ABCD4F746F614F737072",
+      "Category": "Component Controller Class",
+      "Name": "Oto Sampler Pro",
+      "Vendor": "Oto Audio",
+      "Version": "2.28.1",
+      "SDKVersion": "VST 3.8.0",
+      "Sub Categories": [
+        "Instrument",
+        "Sampler",
+      ],
+      "Class Flags": 2,
+      "Cardinality": 2147483647,
+      "Snapshots": [
+      ],
+    },
+  ],
+}
